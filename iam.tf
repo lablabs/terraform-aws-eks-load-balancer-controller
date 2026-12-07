@@ -7,7 +7,7 @@ data "aws_iam_policy_document" "this" {
   count = var.enabled && ((local.irsa_policy_enabled && var.irsa_policy == null) || (local.pod_identity_policy_enabled && var.pod_identity_policy == null)) ? 1 : 0
 
 
-  # https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/v2.12.0/docs/install/iam_policy.json
+  # https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/v3.7.0/docs/install/iam_policy.json
   #checkov:skip=CKV_AWS_109:The official documentation was used to define these policies
   #checkov:skip=CKV_AWS_111:The official documentation was used to define these policies
   #checkov:skip=CKV_AWS_356
@@ -43,6 +43,7 @@ data "aws_iam_policy_document" "this" {
       "ec2:GetCoipPoolUsage",
       "ec2:DescribeCoipPools",
       "ec2:GetSecurityGroupsForVpc",
+      "ec2:ValidateSecurityGroupQuotasForInterface",
       "ec2:DescribeIpamPools",
       "elasticloadbalancing:DescribeLoadBalancers",
       "elasticloadbalancing:DescribeLoadBalancerAttributes",
